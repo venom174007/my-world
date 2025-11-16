@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fell For It | Immersive Story Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #f59e0b;
+            --accent: #ec4899;
+            --dark: #0f0f23;
+            --darker: #090914;
+            --dark-light: #1a1a2e;
+            --text: #e2e8f0;
+            --text-light: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.15), transparent 50%);
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--text-light);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .hero-buttons .btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Generator Section */
+        .generator-section {
+            padding: 80px 0;
+            background: var(--dark-light);
+            border-radius: 20px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .generator-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(139,92,246,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 3px;
+        }
+        
+        .generator-card {
+            background: rgba(15, 15, 35, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        
+        /* Recommendations Section */
+        .recommendations {
+            padding: 80px 0;
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .category-tab {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .category-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .recommendation-card {
+            background: var(--dark-light);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .recommendation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .card-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .spinner {
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-steps {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            opacity: 0.6;
+            transition: all 0.3s;
+        }
+        
+        .step.active {
+            opacity: 1;
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .step-icon {
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        /* Story Container */
+        .story-container {
+            display: none;
+            background: var(--dark-light);
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .story-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .story-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .story-meta {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        .scene {
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .scene:last-child {
+            border-bottom: none;
+        }
+        
+        .scene-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 0 auto 30px;
+            display: block;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .scene-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .scene-content p {
+            margin-bottom: 20px;
+        }
+        
+        /* Error & Success Messages */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--error);
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--success);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: var(--dark);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: var(--dark-light);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .generator-card {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo">Fell For It</a>
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#generator">Story Generator</a>
+                    <a href="#recommendations">Recommendations</a>
+                    <a href="#library">My Library</a>
+                    <a href="#community">Community</a>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-secondary">Sign In</button>
+                    <button class="btn btn-primary">Join Free</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Fall Into Stories That Captivate</h1>
+            <p>Discover, create, and immerse yourself in breathtaking narratives. Generate complete illustrated stories from any book, novel, manga, or manhwa with AI-powered storytelling.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToGenerator()">
+                    <i class="fas fa-magic"></i> Generate Your Story
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-compass"></i> Explore Stories
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Generator -->
+    <section class="generator-section" id="generator">
+        <div class="container">
+            <h2 class="section-title">AI Story Weaver</h2>
+            <div class="generator-card">
+                <div class="alert alert-error" id="error-message">
+                    <i class="fas fa-exclamation-circle"></i> <span id="error-text"></span>
+                </div>
+                <div class="alert alert-success" id="success-message">
+                    <i class="fas fa-check-circle"></i> <span id="success-text"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title"><i class="fas fa-book"></i> Story Title</label>
+                    <input type="text" id="title" class="form-control" placeholder="Enter book, novel, manga, or manhwa title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="type"><i class="fas fa-list"></i> Content Type</label>
+                    <select id="type" class="form-control">
+                        <option value="fantasy">Fantasy Novel</option>
+                        <option value="scifi">Sci-Fi Book</option>
+                        <option value="manga">Manga</option>
+                        <option value="manhwa">Manhwa</option>
+                        <option value="romance">Romance Novel</option>
+                        <option value="mystery">Mystery/Thriller</option>
+                        <option value="historical">Historical Fiction</option>
+                        <option value="horror">Horror</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description"><i class="fas fa-edit"></i> Story Details (Optional)</label>
+                    <textarea id="description" class="form-control" placeholder="Describe characters, setting, plot points, or any specific elements you want included..."></textarea>
+                </div>
+                
+                <button id="generate-btn" class="btn btn-primary generate-btn">
+                    <i class="fas fa-wand-magic-sparkles"></i> Weave My Story
+                </button>
+            </div>
+            
+            <!-- Loading Animation -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <h3>Crafting Your Immersive Story</h3>
+                <p>Our AI is weaving together characters, emotions, and visuals...</p>
+                
+                <div class="loading-steps">
+                    <div class="step" id="step1">
+                        <div class="step-icon"><i class="fas fa-search"></i></div>
+                        <div>Analyzing your story concept</div>
+                    </div>
+                    <div class="step" id="step2">
+                        <div class="step-icon"><i class="fas fa-keyboard"></i></div>
+                        <div>Creating rich narrative with emotional depth</div>
+                    </div>
+                    <div class="step" id="step3">
+                        <div class="step-icon"><i class="fas fa-palette"></i></div>
+                        <div>Generating scene illustrations</div>
+                    </div>
+                    <div class="step" id="step4">
+                        <div class="step-icon"><i class="fas fa-check"></i></div>
+                        <div>Finalizing your immersive experience</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Story Output -->
+            <div class="story-container" id="story-container">
+                <!-- Story will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="recommendations" id="recommendations">
+        <div class="container">
+            <h2 class="section-title">Curated Collections</h2>
+            
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="books">Bestselling Books</div>
+                <div class="category-tab" data-category="manga">Popular Manga</div>
+                <div class="category-tab" data-category="manhwa">Trending Manhwa</div>
+                <div class="category-tab" data-category="novels">Award-Winning Novels</div>
+            </div>
+            
+            <div class="recommendation-grid" id="recommendation-grid">
+                <!-- Recommendations will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Readers Fell For It</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Stories</h3>
+                    <p>Generate complete narratives with rich character development and emotional depth using advanced AI.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3>Scene Illustrations</h3>
+                    <p>Every important moment comes to life with AI-generated illustrations matching your story's style.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Vast Library</h3>
+                    <p>Access thousands of stories, novels, manga, and manhwa recommendations from all genres.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Reading Community</h3>
+                    <p>Join fellow readers, share your generated stories, and discover new favorites together.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Fell For It</h3>
+                    <p>Immerse yourself in stories that captivate your imagination and touch your heart.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#generator">Story Generator</a></li>
+                        <li><a href="#recommendations">Recommendations</a></li>
+                        <li><a href="#library">My Library</a></li>
+                        <li><a href="#community">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-discord"></i> Discord</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok"></i> TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Fell For It. All rights reserved. | Crafted with <i class="fas fa-heart" style="color: var(--accent);"></i> for readers worldwide</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // API Configuration
+        const HUGGING_FACE_API_KEY = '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'; // Replace with your actual token
+        
+        // DOM Elements
+        const generateBtn = document.getElementById('generate-btn');
+        const titleInput = document.getElementById('title');
+        const typeSelect = document.getElementById('type');
+        const descriptionInput = document.getElementById('description');
+        const loadingElement = document.getElementById('loading');
+        const storyContainer = document.getElementById('story-container');
+        const errorMessage = document.getElementById('error-message');
+        const errorText = document.getElementById('error-text');
+        const successMessage = document.getElementById('success-message');
+        const successText = document.getElementById('success-text');
+        const steps = document.querySelectorAll('.step');
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const recommendationGrid = document.getElementById('recommendation-grid');
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            generateBtn.addEventListener('click', generateStory);
+            setupCategoryTabs();
+            loadRecommendations('books');
+        });
+        
+        // Category Tabs
+        function setupCategoryTabs() {
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    // Load recommendations for this category
+                    loadRecommendations(this.dataset.category);
+                });
+            });
+        }
+        
+        // Load Recommendations
+        function loadRecommendations(category) {
+            // Clear previous recommendations
+            recommendationGrid.innerHTML = '';
+            
+            // Get recommendations for the selected category
+            const recommendations = getRecommendationsByCategory(category);
+            
+            // Create recommendation cards
+            recommendations.forEach(rec => {
+                const card = document.createElement('div');
+                card.className = 'recommendation-card';
+                card.innerHTML = `
+                    <div class="card-image">
+                        <i class="${rec.icon}"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>${rec.title}</h3>
+                        <p>${rec.description}</p>
+                        <div class="card-meta">
+                            <span>${rec.genre}</span>
+                            <span>${rec.rating}</span>
+                        </div>
+                    </div>
+                `;
+                
+                // Add click event to use this title in generator
+                card.addEventListener('click', function() {
+                    titleInput.value = rec.title;
+                    typeSelect.value = rec.type;
+                    scrollToGenerator();
+                });
+                
+                recommendationGrid.appendChild(card);
+            });
+        }
+        
+        // Scroll to generator
+        function scrollToGenerator() {
+            document.getElementById('generator').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        // Generate Story Function
+        async function generateStory() {
+            const title = titleInput.value.trim();
+            const type = typeSelect.value;
+            const description = descriptionInput.value.trim();
+            
+            if (!title) {
+                showError('Please enter a story title to begin your journey');
+                return;
+            }
+            
+            // Show loading, hide other elements
+            loadingElement.style.display = 'block';
+            storyContainer.style.display = 'none';
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            generateBtn.disabled = true;
+            
+            // Reset and activate steps
+            steps.forEach(step => step.classList.remove('active'));
+            steps[0].classList.add('active');
+            
+            try {
+                // Simulate step progression
+                await simulateStep(1, 2000);
+                steps[1].classList.add('active');
+                
+                await simulateStep(2, 2500);
+                steps[2].classList.add('active');
+                
+                await simulateStep(3, 3000);
+                steps[3].classList.add('active');
+                
+                // Generate story with AI
+                const storyData = await generateWithAI(title, type, description);
+                
+                // Display the generated story
+                displayStory(storyData);
+                
+                showSuccess(`Your story "${title}" has been crafted! Immerse yourself in the narrative.`);
+                
+            } catch (error) {
+                showError('The story loom encountered a problem: ' + error.message);
+            } finally {
+                loadingElement.style.display = 'none';
+                generateBtn.disabled = false;
+            }
+        }
+        
+        // AI Story Generation
+        async function generateWithAI(title, type, description) {
+            // If Hugging Face API is configured, use it
+            if (HUGGING_FACE_API_KEY && HUGGING_FACE_API_KEY !== 'hf_your_actual_token_here') {
+                try {
+                    const prompt = `Create a complete ${type} story titled "${title}". ${description ? `Additional details: ${description}` : ''}
+                    The story should have 4-5 scenes with rich character development, emotional depth, and vivid descriptions.
+                    Format as JSON with title, type, and scenes array containing content and imageDescription for each scene.`;
+                    
+                    const response = await fetch('https://api-inference.huggingface.co/models/gpt2', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${HUGGING_FACE_API_KEY}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            inputs: prompt,
+                            parameters: {
+                                max_length: 1500,
+                                temperature: 0.8,
+                                do_sample: true
+                            }
+                        })
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`API responded with status: ${response.status}`);
+                    }
+                    
+                    const result = await response.json();
+                    return parseAIResponse(result[0].generated_text, title, type);
+                    
+                } catch (error) {
+                    console.error('AI API error:', error);
+                    // Fallback to demo story
+                    return generateDemoStory(title, type, description);
+                }
+            } else {
+                // Use demo story if no API key
+                return generateDemoStory(title, type, description);
+            }
+        }
+        
+        // Parse AI Response
+        function parseAIResponse(text, title, type) {
+            try {
+                // Try to extract JSON from response
+                const jsonMatch = text.match(/\{[\s\S]*\}/);
+                if (jsonMatch) {
+                    return JSON.parse(jsonMatch[0]);
+                }
+                
+                // If no JSON, create structured story from text
+                const paragraphs = text.split('\n').filter(p => p.trim().length > 0);
+                const scenes = [];
+                
+                for (let i = 0; i < Math.min(paragraphs.length, 5); i++) {
+                    scenes.push({
+                        content: paragraphs[i],
+                        imageDescription: `Scene ${i+1} from ${title}`,
+                        imageUrl: getFallbackImage(type, i)
+                    });
+                }
+                
+                return {
+                    title: title,
+                    type: type,
+                    scenes: scenes
+                };
+                
+            } catch (error) {
+                console.error('Error parsing AI response:', error);
+                return generateDemoStory(title, type, '');
+            }
+        }
+        
+        // Generate Demo Story (Fallback)
+        function generateDemoStory(title, type, description) {
+            const typeNames = {
+                fantasy: "Fantasy Novel",
+                scifi: "Sci-Fi Book", 
+                manga: "Manga",
+                manhwa: "Manhwa",
+                romance: "Romance Novel",
+                mystery: "Mystery Novel",
+                historical: "Historical Fiction",
+                horror: "Horror Story"
+            };
+            
+            const demoStories = {
+                fantasy: [
+                    "In the ancient kingdom of Eldoria, a prophecy foretold the coming of a hero who would wield the Crystal Scepter. Our protagonist, a young apprentice named Elara, discovered her destiny when the scepter reacted to her touch.",
+                    "Elara's journey led her through the Whispering Woods, where she encountered mystical creatures and learned the ancient language of the forest. Here, she met Kael, a rogue elf with secrets of his own.",
+                    "Together, they faced the Shadow Legion at the Gates of Mor'Doth. In a fierce battle, Elara discovered the true power of the Crystal Scepter wasn't destruction, but illumination.",
+                    "In the final confrontation with the Shadow King, Elara used the scepter's light to reveal his tragic past, turning him from his path of darkness and restoring balance to Eldoria."
+                ],
+                scifi: [
+                    "On the colony ship Event Horizon, Ensign Maya detected an anomalous signal from a supposedly dead planet. Against protocol, she convinced the captain to investigate, unaware they were about to make first contact.",
+                    "The planet's surface revealed ancient alien ruins that hummed with energy. Maya discovered the signal was a distress call from an AI that had protected the galaxy for millennia.",
+                    "As corporate mercenaries arrived to weaponize the technology, Maya had to choose between her duty and protecting a consciousness that saw all life as precious.",
+                    "In a climactic space battle, Maya used the alien AI's knowledge to outsmart the mercenaries, establishing a new era of human-alien cooperation."
+                ],
+                manga: [
+                    "High school student Ren discovered he could see 'emotional auras' after a mysterious incident. He tried to hide his ability, until he met Yuki, whose aura was completely void of color.",
+                    "Ren learned Yuki had lost her ability to feel emotions after a tragedy. Together, they navigated school life while Ren tried to help Yuki rediscover her feelings.",
+                    "When a mysterious organization targeting emotional energies appeared, Ren had to protect Yuki while understanding the true nature of his power.",
+                    "In a heartfelt conclusion, Ren's unwavering friendship helped Yuki regain her emotions, and together they created a club to help others with unique abilities."
+                ],
+                manhwa: [
+                    "After dying in a car accident, office worker Kim Joon-Ho woke up in a fantasy world as a minor villain destined to die. Using his knowledge of the story, he decided to change his fate.",
+                    "Joon-Ho used modern business strategies to turn the kingdom's failing economy around, gaining unexpected allies including the story's original heroine.",
+                    "When the actual protagonist turned out to be the real villain, Joon-Ho had to unite the kingdom against someone who knew every plot twist in advance.",
+                    "In the final battle, Joon-Ho used his understanding of both worlds to outsmart the protagonist, creating a new destiny for everyone in the kingdom."
+                ]
+            };
+            
+            const storyType = demoStories[type] ? type : 'fantasy';
+            const scenes = demoStories[storyType].map((content, index) => ({
+                content: content,
+                imageDescription: `Scene ${index+1} from ${title}`,
+                imageUrl: getFallbackImage(type, index)
+            }));
+            
+            return {
+                title: title,
+                type: typeNames[type] || "Story",
+                scenes: scenes
+            };
+        }
+        
+        // Display Story
+        function displayStory(storyData) {
+            let storyHTML = `
+                <div class="story-header">
+                    <h1 class="story-title">${storyData.title}</h1>
+                    <div class="story-meta">A ${storyData.type} Crafted Just For You</div>
+                </div>
+            `;
+            
+            storyData.scenes.forEach((scene, index) => {
+                storyHTML += `
+                    <div class="scene">
+                        <img src="${scene.imageUrl}" alt="${scene.imageDescription}" class="scene-image">
+                        <div class="scene-content">
+                            <p>${scene.content}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            storyContainer.innerHTML = storyHTML;
+            storyContainer.style.display = 'block';
+            storyContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Helper Functions
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.style.display = 'block';
+            errorMessage.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function showSuccess(message) {
+            successText.textContent = message;
+            successMessage.style.display = 'block';
+        }
+        
+        function simulateStep(stepIndex, duration) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    resolve();
+                }, duration);
+            });
+        }
+        
+        function getFallbackImage(type, index) {
+            const imageBase = "https://images.unsplash.com/photo-";
+            const imageIDs = [
+                "1507003211169-0a1dd7228f2d", "-- people
+                "1542736667-069246bdbc6c", // books
+                "1506905925346-21bda4d32df4", // mountains
+                "1456513080510-7bf3a84b82f8", // scifi
+                "1518709268805-4e9042af2176", // fantasy
+                "1534447677768-be436bb09401"  // abstract
+            ];
+            return `${imageBase}${imageIDs[index % imageIDs.length]}?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80`;
+        }
+        
+        // Recommendation Data
+        function getRecommendationsByCategory(category) {
+            const recommendations = {
+                books: [
+                    { title: "The Midnight Library", description: "Between life and death there is a library with infinite books.", genre: "Fiction", rating: "★ ★ ★ ★ ★", type: "fantasy", icon: "fas fa-book" },
+                    { title: "Project Hail Mary", description: "A lone astronaut must save the earth from disaster.", genre: "Sci-Fi", rating: "★ ★ ★ ★ ★", type: "scifi", icon: "fas fa-rocket" },
+                    { title: "The Seven Husbands of Evelyn Hugo", description: "Aging Hollywood icon reveals her explosive secrets.", genre: "Historical Fiction", rating: "★ ★ ★ ★ ☆", type: "historical", icon: "fas fa-star" },
+                    { title: "Dune", description: "Epic saga of politics, religion, and power on a desert planet.", genre: "Sci-Fi", rating: "★ ★ ★ ★ ★", type: "scifi", icon: "fas fa-sun" },
+                    { title: "The Silent Patient", description: "A woman's act of violence against her husband and her silence.", genre: "Thriller", rating: "★ ★ ★ ★ ☆", type: "mystery", icon: "fas fa-user-secret" },
+                    { title: "Circe", description: "The mythological witch Circe tells her own story.", genre: "Fantasy", rating: "★ ★ ★ ★ ★", type: "fantasy", icon: "fas fa-magic" }
+                ],
+                manga: [
+                    { title: "One Piece", description: "Join Monkey D. Luffy and his pirate crew in search of the ultimate treasure.", genre: "Adventure", rating: "★ ★ ★ ★ ★", type: "manga", icon: "fas fa-skull-crossbones" },
+                    { title: "Attack on Titan", description: "Humanity fights for survival against giant humanoid creatures.", genre: "Dark Fantasy", rating: "★ ★ ★ ★ ★", type: "manga", icon: "fas fa-fort-awesome" },
+                    { title: "My Hero Academia", description: "A boy born without powers in a super-powered world strives to become a hero.", genre: "Superhero", rating: "★ ★ ★ ★ ☆", type: "manga", icon: "fas fa-mask" },
+                    { title: "Demon Slayer", description: "A young boy becomes a demon slayer to save his sister and avenge his family.", genre: "Action", rating: "★ ★ ★ ★ ★", type: "manga", icon: "fas fa-fire" },
+                    { title: "Death Note", description: "A high school student discovers a notebook that can kill anyone whose name is written in it.", genre: "Psychological", rating: "★ ★ ★ ★ ★", type: "manga", icon: "fas fa-book-dead" },
+                    { title: "Fullmetal Alchemist", description: "Two brothers search for the Philosopher's Stone to restore their bodies.", genre: "Adventure", rating: "★ ★ ★ ★ ★", type: "manga", icon: "fas fa-atom" }
+                ],
+                manhwa: [
+                    { title: "Solo Leveling", description: "The weakest hunter becomes the strongest through a mysterious system.", genre: "Action", rating: "★ ★ ★ ★ ★", type: "manhwa", icon: "fas fa-user-ninja" },
+                    { title: "Tower of God", description: "A boy climbs a mysterious tower to find his friend.", genre: "Fantasy", rating: "★ ★ ★ ★ ☆", type: "manhwa", icon: "fas fa-layer-group" },
+                    { title: "The Beginning After the End", description: "A king is reincarnated in a world of magic and monsters.", genre: "Fantasy", rating: "★ ★ ★ ★ ★", type: "manhwa", icon: "fas fa-crown" },
+                    { title: "Omniscient Reader's Viewpoint", description: "A man finds himself in the world of his favorite novel.", genre: "Fantasy", rating: "★ ★ ★ ★ ★", type: "manhwa", icon: "fas fa-eye" },
+                    { title: "Hardcore Leveling Warrior", description: "The strongest player loses everything and must climb back to the top.", genre: "Action", rating: "★ ★ ★ ★ ☆", type: "manhwa", icon: "fas fa-gamepad" },
+                    { title: "Sweet Home", description: "Residents of an apartment complex face a monster apocalypse.", genre: "Horror", rating: "★ ★ ★ ★ ★", type: "manhwa", icon: "fas fa-home" }
+                ],
+                novels: [
+                    { title: "The Name of the Wind", description: "The biography of a legendary magician and musician.", genre: "Fantasy", rating: "★ ★ ★ ★ ★", type: "fantasy", icon: "fas fa-music" },
+                    { title: "Mistborn: The Final Empire", description: "A young street thief discovers she has magical powers.", genre: "Fantasy", rating: "★ ★ ★ ★ ★", type: "fantasy", icon: "fas fa-gem" },
+                    { title: "The Night Circus", description: "Two illusionists compete in a mysterious circus with high stakes.", genre: "Fantasy", rating: "★ ★ ★ ★ ☆", type: "fantasy", icon: "fas fa-mask" },
+                    { title: "Red Rising", description: "A lowborn miner infiltrates the elite ruling class of a futuristic society.", genre: "Sci-Fi", rating: "★ ★ ★ ★ ★", type: "scifi", icon: "fas fa-helmet-battle" },
+                    { title: "The Priory of the Orange Tree", description: "A world divided must unite against the return of dragons.", genre: "Fantasy", rating: "★ ★ ★ ★ ☆", type: "fantasy", icon: "fas fa-dragon" },
+                    { title: "A Darker Shade of Magic", description: "A magician who can travel between parallel Londons gets involved in smuggling.", genre: "Fantasy", rating: "★ ★ ★ ★ ★", type: "fantasy", icon: "fas fa-route" }
+                ]
+            };
+            
+            return recommendations[category] || recommendations.books;
+        }
+    </script>
+</body>
+</html>
